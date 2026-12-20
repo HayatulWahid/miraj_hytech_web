@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Miraj Hytech Concepts — Websites, Installable Apps &amp; Custom MVPs</title>
+  <meta name="description" content="Fast, mobile-first business websites, installable web storefronts (PWAs), and custom web apps built in 10–21 days with full client ownership. CAC BN 8745221." />
+  <meta name="theme-color" content="#0B0F11" />
+  <meta property="og:title" content="Miraj Hytech Concepts — Websites, PWAs &amp; Custom Apps" />
+  <meta property="og:description" content="Reliable digital builds for busy business owners. Launch in 10–21 days with WhatsApp ordering, Paystack checkout, and full client ownership." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0B0F11;
+      --bg-elevated: #11171A;
+      --bg-card-hover: #151D21;
+      --border: rgba(140, 229, 163, 0.14);
+      --border-strong: rgba(85, 201, 192, 0.36);
+      --text: #F2F6F5;
+      --muted: #94A5AB;
+      --blue: #3CA6E8;
+      --teal: #55C9C0;
+      --mint: #8CE5A3;
+      --lime: #C4F28F;
+      --gradient: linear-gradient(110deg, #3CA6E8 0%, #55C9C0 42%, #8CE5A3 74%, #C4F28F 100%);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --max: 1120px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 68% 45% at 72% 10%, rgba(85, 201, 192, 0.11), transparent 70%),
+        radial-gradient(ellipse 50% 35% at 15% 4%, rgba(60, 166, 232, 0.08), transparent 70%);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, h4 {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      margin: 0;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--max));
+      margin-inline: auto;
+    }
+
+    .gradient-text {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.45rem;
+      border-radius: 999px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--gradient);
+      color: #071210;
+      box-shadow: 0 8px 28px rgba(85, 201, 192, 0.18);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 32px rgba(140, 229, 163, 0.28);
+    }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .btn-outline:hover {
+      background: rgba(85, 201, 192, 0.09);
+      border-color: var(--mint);
+    }
+    .btn-sm { padding: 0.62rem 1.15rem; font-size: 0.85rem; }
+    .btn-full { width: 100%; }
+
+    /* Navbar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 15, 17, 0.84);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 1rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.68rem;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0F1416;
+      border: 1px solid rgba(140, 229, 163, 0.22);
+      flex-shrink: 0;
+    }
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 34%;
+      transform: scale(1.22);
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+    .brand-name {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      color: var(--text);
+    }
+    .brand-sub {
+      font-size: 0.63rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.7rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      gap: 0.4rem;
+      padding: 0.8rem 0 1.2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      padding: 0.6rem 0.25rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .mobile-nav a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 3rem;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--mint);
+      background: rgba(85, 201, 192, 0.08);
+      border: 1px solid rgba(140, 229, 163, 0.22);
+      padding: 0.36rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.35rem;
+    }
+    .eyebrow .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 10px rgba(196, 242, 143, 0.9);
+    }
+    .hero h1 {
+      font-size: clamp(2.15rem, 4.4vw, 3.45rem);
+      font-weight: 800;
+      margin-bottom: 1.2rem;
+    }
+    .hero-copy {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 540px;
+      margin: 0 0 1.85rem;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2rem;
+    }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.35rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .trust-row span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .trust-row strong { color: var(--text); font-weight: 600; }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-stage {
+      position: relative;
+      width: min(100%, 390px);
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+    }
+    .logo-stage::before {
+      content: "";
+      position: absolute;
+      inset: 8%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(85, 201, 192, 0.22) 0%, rgba(140, 229, 163, 0.08) 42%, transparent 72%);
+      filter: blur(18px);
+      z-index: 0;
+    }
+    .hero-logo-img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      mix-blend-mode: lighten;
+      -webkit-mask-image: radial-gradient(circle at center, #000 50%, rgba(0, 0, 0, 0.82) 66%, transparent 94%);
+      mask-image: radial-gradient(circle at center, #000 50%, rgba(0, 0, 0, 0.82) 66%, transparent 94%);
+    }
+    .chip-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.55rem;
+      margin-top: 0.25rem;
+    }
+    .mini-chip {
+      font-size: 0.75rem;
+      color: var(--text);
+      background: rgba(17, 23, 26, 0.9);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    /* Sections */
+    section { padding: 4rem 0; }
+    .section-head {
+      max-width: 650px;
+      margin-bottom: 2.3rem;
+    }
+    .section-kicker {
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.55rem;
+      display: block;
+    }
+    .section-head h2 {
+      font-size: clamp(1.65rem, 3vw, 2.3rem);
+      font-weight: 800;
+      margin-bottom: 0.7rem;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* Value Strip */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.15rem;
+      margin-top: 1rem;
+    }
+    .pillar-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+    }
+    .pillar-num {
+      font-size: 0.76rem;
+      color: var(--mint);
+      margin-bottom: 0.65rem;
+      display: inline-block;
+    }
+    .pillar-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.45rem;
+    }
+    .pillar-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+    .price-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.7rem 1.5rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .price-card:hover {
+      transform: translateY(-3px);
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+    }
+    .price-card.featured {
+      border-color: rgba(85, 201, 192, 0.5);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(140, 229, 163, 0.18) inset;
+    }
+    .price-card.featured::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      border-radius: var(--radius) var(--radius) 0 0;
+      background: var(--gradient);
+    }
+    .badge {
+      display: inline-flex;
+      width: fit-content;
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+    .badge-pilot {
+      color: #071210;
+      background: var(--gradient);
+    }
+    .badge-neutral {
+      color: var(--teal);
+      background: rgba(85, 201, 192, 0.1);
+      border: 1px solid rgba(85, 201, 192, 0.25);
+    }
+    .price-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+    }
+    .price-timeline {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 1.1rem;
+    }
+    .price-amount {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 2.05rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .price-anchor {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+      margin-bottom: 1.2rem;
+    }
+    .price-anchor s { color: #718187; }
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.6rem;
+      display: grid;
+      gap: 0.62rem;
+      font-size: 0.89rem;
+      color: #CFDAD7;
+      flex-grow: 1;
+    }
+    .feature-list li {
+      display: flex;
+      gap: 0.55rem;
+      align-items: flex-start;
+    }
+    .check {
+      color: var(--mint);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .retainer-bar {
+      margin-top: 1.35rem;
+      background: rgba(17, 23, 26, 0.85);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .retainer-bar h4 { font-size: 1rem; margin-bottom: 0.25rem; }
+    .retainer-bar p { margin: 0; font-size: 0.87rem; color: var(--muted); max-width: 680px; }
+    .retainer-price {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .pilot-note {
+      margin-top: 0.9rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .pilot-note strong { color: var(--lime); }
+
+    /* Work */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+    .work-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.45rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .work-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+    .work-tag {
+      font-size: 0.72rem;
+      color: var(--blue);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .work-card h3 { font-size: 1.12rem; margin-bottom: 0.5rem; }
+    .work-card p {
+      margin: 0 0 1.2rem;
+      font-size: 0.89rem;
+      color: var(--muted);
+      flex-grow: 1;
+    }
+    .work-link {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--mint);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .work-link:hover { color: var(--lime); }
+
+    /* Process */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.1rem;
+    }
+    .step-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+    }
+    .step-num {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--teal);
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+    .step-card h3 { font-size: 1rem; margin-bottom: 0.4rem; }
+    .step-card p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+
+    /* Quote Builder */
+    .quote-box {
+      background: linear-gradient(145deg, #11191D 0%, #0E1417 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    .field { margin-bottom: 1rem; }
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.38rem;
+      color: #DCE6E4;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background: #0A0E10;
+      border: 1px solid rgba(140, 229, 163, 0.22);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      padding: 0.72rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--mint);
+    }
+    .preview-panel {
+      background: #090D0F;
+      border: 1px dashed rgba(85, 201, 192, 0.35);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+    .preview-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.65rem;
+      display: block;
+    }
+    .preview-text {
+      margin: 0 0 1.2rem;
+      font-size: 0.88rem;
+      color: #D7E1DF;
+      white-space: pre-wrap;
+      line-height: 1.55;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 0.75rem;
+      max-width: 820px;
+    }
+    details.faq-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+    }
+    details.faq-item[open] {
+      border-color: var(--border-strong);
+    }
+    details.faq-item summary {
+      cursor: pointer;
+      list-style: none;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+";
+      color: var(--mint);
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1;
+    }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p {
+      margin: 0.75rem 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Final CTA & Footer */
+    .cta-band {
+      text-align: center;
+      background: radial-gradient(circle at 50% 0%, rgba(85, 201, 192, 0.14), rgba(17, 23, 26, 0.92) 70%);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 3.2rem 1.5rem;
+    }
+    .cta-band h2 {
+      font-size: clamp(1.75rem, 3.3vw, 2.5rem);
+      margin-bottom: 0.75rem;
+    }
+    .cta-band p {
+      color: var(--muted);
+      max-width: 540px;
+      margin: 0 auto 1.7rem;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 2.3rem 0 2.8rem;
+      margin-top: 4rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.5rem;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+    .footer-links a:hover { color: var(--mint); }
+
+    @media (max-width: 960px) {
+      .hero-grid, .quote-box { grid-template-columns: 1fr; }
+      .hero { padding-top: 2.6rem; }
+      .hero-visual { order: -1; }
+      .logo-stage { width: min(76vw, 290px); }
+      .pricing-grid, .work-grid, .pillars { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .nav-links, .nav-actions .btn { display: none; }
+      .menu-btn { display: inline-flex; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .quote-box { padding: 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#top" class="brand" aria-label="Miraj Hytech Concepts home">
+          <div class="brand-icon">
+            <img src="./miraj-logo.png" alt="Miraj Hytech Concepts emblem" />
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">MIRAJ</span>
+            <span class="brand-sub gradient-text">Hytech Concepts</span>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#packages">Packages</a>
+          <a href="#work">Selected Work</a>
+          <a href="#process">Process</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="btn btn-primary btn-sm" id="navWaBtn" target="_blank" rel="noopener noreferrer"
+             href="https://wa.me/2348160200665?text=Hi%20Miraj%20Hytech%20Concepts%2C%20I%27d%20like%20to%20lock%20a%20build%20slot.">
+            WhatsApp Us
+          </a>
+          <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+        </div>
+      </div>
+
+      <div class="mobile-nav" id="mobileNav">
+        <a href="#packages">Packages &amp; Pricing</a>
+        <a href="#work">Selected Work</a>
+        <a href="#process">How We Work</a>
+        <a href="#quote">Quick Project Brief</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-primary btn-sm" style="margin-top:0.5rem;" target="_blank" rel="noopener noreferrer"
+           href="https://wa.me/2348160200665?text=Hi%20Miraj%20Hytech%20Concepts%2C%20I%27d%20like%20to%20lock%20a%20build%20slot.">
+          Chat on WhatsApp (+234 816 020 0665)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow mono" id="heroEyebrow">
+            <span class="dot"></span>
+            <span id="eyebrowText">CAC BN 8745221 · 3 Founding Client Slots Open</span>
+          </div>
+          <h1>Websites, installable apps &amp; custom MVPs <span class="gradient-text">built to win orders.</span></h1>
+          <p class="hero-copy">
+            Stop losing fast buyers to endless “how much?” DMs. We design and ship clean, mobile-first web storefronts,
+            business sites, and custom internal tools in 10–21 days—with clear fixed pricing and full ownership in your name.
+          </p>
+          <div class="hero-ctas">
+            <a href="#quote" class="btn btn-primary">Lock a Build Slot</a>
+            <a href="#packages" class="btn btn-outline">View Packages</a>
+          </div>
+          <div class="trust-row">
+            <span>✓ <strong>10–21 Day</strong> Sprints</span>
+            <span>✓ <strong>50 / 50</strong> Milestone Billing</span>
+            <span>✓ <strong>14-Day</strong> Launch Warranty</span>
+            <span>✓ <strong>Remote Delivery</strong></span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="logo-stage">
+            <img src="./miraj-logo.png" alt="Miraj Hytech Concepts MHC Logo" class="hero-logo-img" />
+          </div>
+          <div class="chip-strip mono">
+            <span class="mini-chip">Installable PWA</span>
+            <span class="mini-chip">WhatsApp Checkout</span>
+            <span class="mini-chip">Paystack Ready</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Outcomes Strip -->
+    <section style="padding-top:1rem;">
+      <div class="container">
+        <div class="pillars">
+          <div class="pillar-card">
+            <span class="pillar-num mono">01 / FASTER SALES</span>
+            <h3>Built for how people actually buy</h3>
+            <p>Customers browse categories, check updated prices, and drop a ready-made order straight into your WhatsApp or checkout—no app-store friction.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-num mono">02 / ZERO AGENCY BLOAT</span>
+            <h3>Fixed scope, clear delivery date</h3>
+            <p>Every sprint starts with a plain one-page agreement, predictable milestones, and a private preview link so you test everything before launch.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-num mono">03 / FULL OWNERSHIP</span>
+            <h3>Your domain, your data, your keys</h3>
+            <p>Domains, hosting, and Paystack KYC sit strictly under your business name. No lock-in traps—optional care plans keep updates effortless.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Packages -->
+    <section id="packages">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker mono">Transparent Pricing</span>
+          <h2>Simple fixed-scope sprints.</h2>
+          <p>Pick the launch tier that fits where your business is today. Upgrade smoothly once orders justify it.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Option A -->
+          <article class="price-card">
+            <span class="badge badge-pilot founding-only" id="badgeA">Founding Pilot · Option A</span>
+            <h3>Lean Launch Storefront</h3>
+            <div class="price-timeline">Delivery: 10–14 days after deposit &amp; assets</div>
+            <div class="price-amount" id="priceA">₦85,000</div>
+            <div class="price-anchor" id="anchorA">Standard rate: <s>₦100,000+</s></div>
+            <ul class="feature-list">
+              <li><span class="check">✓</span><span>Mobile-first, installable web app (PWA) for Android &amp; iPhone</span></li>
+              <li><span class="check">✓</span><span>Searchable product catalog organized by category</span></li>
+              <li><span class="check">✓</span><span>Simple admin dashboard to update items &amp; prices</span></li>
+              <li><span class="check">✓</span><span>Order / inquiry cart with direct <strong>WhatsApp Checkout</strong></span></li>
+              <li><span class="check">✓</span><span>Bank-transfer proof upload &amp; 2 revision rounds</span></li>
+            </ul>
+            <a class="btn btn-outline btn-full pkg-btn" data-pkg="Option A" target="_blank" rel="noopener noreferrer"
+               href="https://wa.me/2348160200665?text=Hi%20Miraj%20Hytech%20Concepts%2C%20I%27m%20interested%20in%20Option%20A%20%E2%80%94%20Lean%20Launch%20Storefront.">
+              Book Option A on WhatsApp
+            </a>
+          </article>
+
+          <!-- Option B -->
+          <article class="price-card featured">
+            <span class="badge badge-pilot founding-only" id="badgeB">Most Popular · Option B</span>
+            <h3>Full Payment Storefront</h3>
+            <div class="price-timeline">Delivery: 2–3 weeks after deposit &amp; assets</div>
+            <div class="price-amount gradient-text" id="priceB">₦145,000</div>
+            <div class="price-anchor" id="anchorB">Standard rate: <s>₦180,000+</s></div>
+            <ul class="feature-list">
+              <li><span class="check">✓</span><span>Everything in <strong>Option A — Lean Launch Storefront</strong></span></li>
+              <li><span class="check">✓</span><span>Live <strong>Paystack</strong> card &amp; transfer checkout (your own KYC account)</span></li>
+              <li><span class="check">✓</span><span>Automated order receipts sent cleanly to buyers</span></li>
+              <li><span class="check">✓</span><span>Basic inquiry &amp; order status tracking dashboard</span></li>
+              <li><span class="check">✓</span><span>First month of post-launch support included free*</span></li>
+            </ul>
+            <a class="btn btn-primary btn-full pkg-btn" data-pkg="Option B" target="_blank" rel="noopener noreferrer"
+               href="https://wa.me/2348160200665?text=Hi%20Miraj%20Hytech%20Concepts%2C%20I%27m%20interested%20in%20Option%20B%20%E2%80%94%20Full%20Payment%20Storefront.">
+              Book Option B on WhatsApp
+            </a>
+          </article>
+
+          <!-- Custom -->
+          <article class="price-card">
+            <span class="badge badge-neutral">Custom Scope</span>
+            <h3>Web Apps, Intranets &amp; MVPs</h3>
+            <div class="price-timeline">Scoped per milestone · Local &amp; global (USD)</div>
+            <div class="price-amount">Custom</div>
+            <div class="price-anchor">Quoted after a brief 10-minute scope chat</div>
+            <ul class="feature-list">
+              <li><span class="check">✓</span><span>School portals, booking systems &amp; internal dashboards</span></li>
+              <li><span class="check">✓</span><span>Database-backed startup MVPs &amp; multi-role portals</span></li>
+              <li><span class="check">✓</span><span>Business intranets, inventory &amp; operations tools</span></li>
+              <li><span class="check">✓</span><span>Clear written milestone plan before work starts</span></li>
+              <li><span class="check">✓</span><span>Ideal for Nigerian SMEs &amp; diaspora / global founders</span></li>
+            </ul>
+            <a class="btn btn-outline btn-full pkg-btn" data-pkg="Custom" target="_blank" rel="noopener noreferrer"
+               href="https://wa.me/2348160200665?text=Hi%20Miraj%20Hytech%20Concepts%2C%20I%20have%20a%20custom%20web%20app%20%2F%20MVP%20project%20I%27d%20like%20to%20scope.">
+              Discuss a Custom Build
+            </a>
+          </article>
+        </div>
+
+        <div class="retainer-bar">
+          <div>
+            <h4>Optional Post-Launch Care &amp; Updates</h4>
+            <p>Up to 2 small content/price update batches per month, periodic backups, uptime checks, and minor bug fixes. Cancel anytime with 14 days’ notice. Domain &amp; hosting renewals remain paid directly to the provider.</p>
+          </div>
+          <div class="retainer-price gradient-text">₦10,000<span style="font-size:0.82rem;color:var(--muted);font-weight:500;"> / month</span></div>
+        </div>
+
+        <p class="pilot-note founding-only" id="pilotNote">
+          <strong>*Founding Client Slots (First 3 Paid Deposits Only):</strong> Discounted pilot rates apply strictly in exchange for an honest review within 14 days of launch, portfolio case-study permission, and a referral if you love the work. Standard pricing resumes automatically after Slot #3.
+        </p>
+      </div>
+    </section>
+
+    <!-- Selected Work -->
+    <section id="work">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker mono">Live Shipped Work</span>
+          <h2>Proof before promises.</h2>
+          <p>Explore live web builds deployed cleanly across modern front-end and database stacks.</p>
+        </div>
+
+        <div class="work-grid">
+          <article class="work-card">
+            <span class="work-tag mono">Corporate Web Portal</span>
+            <h3>Arkan Technologies Limited</h3>
+            <p>Clean corporate engineering web portal powered by Next.js and Supabase database integration—built for clear service presentation and lead capture.</p>
+            <a class="work-link" href="https://arkan-technologies-web.vercel.app" target="_blank" rel="noopener noreferrer">
+              Visit Live Site →
+            </a>
+          </article>
+
+          <article class="work-card">
+            <span class="work-tag mono">Utility Web App</span>
+            <h3>Salary Splitter</h3>
+            <p>Focused, mobile-friendly personal budgeting tool enabling users to structure and distribute income cleanly in seconds without spreadsheet clutter.</p>
+            <a class="work-link" href="https://salarysplit.netlify.app" target="_blank" rel="noopener noreferrer">
+              Visit Live Site →
+            </a>
+          </article>
+
+          <article class="work-card">
+            <span class="work-tag mono">Interactive 3D Web</span>
+            <h3>Orbit3D</h3>
+            <p>Responsive interactive 3D web experience engineered with React and Three.js, showcasing smooth client-side performance across screens.</p>
+            <a class="work-link" href="https://orbit3d.netlify.app" target="_blank" rel="noopener noreferrer">
+              Visit Live Site →
+            </a>
+          </article>
+          <!-- Swap/add Founding Client #1 PWA storefront card right here once deployed -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker mono">How We Work</span>
+          <h2>Four clean steps from chat to launch.</h2>
+          <p>No disappearing developers, no vague estimates, and zero guesswork about what you’re paying for.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num mono">STEP 01</span>
+            <h3>Quick Scope Chat</h3>
+            <p>Tell us what you sell or need to automate on WhatsApp. We confirm the exact fit, timeline, and fixed quote.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num mono">STEP 02</span>
+            <h3>Agreement &amp; 50% Deposit</h3>
+            <p>Sign our plain one-page agreement, pay the 50% kickoff deposit, and share your product photos, prices, and name.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num mono">STEP 03</span>
+            <h3>Private Preview &amp; Revisions</h3>
+            <p>Test the full working app on a private staging link. Includes up to 2 consolidated revision rounds before go-live.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num mono">STEP 04</span>
+            <h3>Handover &amp; 14-Day Warranty</h3>
+            <p>Pay the final 50% balance, go live on your own domain, get full ownership keys, plus 14 days of free bug fixes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Brief → WhatsApp Generator -->
+    <section id="quote">
+      <div class="container">
+        <div class="quote-box">
+          <div>
+            <span class="section-kicker mono">Instant Brief</span>
+            <h2 style="font-size:clamp(1.5rem,2.6vw,2.05rem);margin-bottom:0.6rem;">Build your WhatsApp inquiry in 15 seconds.</h2>
+            <p style="color:var(--muted);font-size:0.92rem;margin:0 0 1.4rem;">
+              Select your package and add a quick note. It generates a clean message straight to our WhatsApp line so we can reply with next steps fast.
+            </p>
+
+            <div class="field">
+              <label for="pkgSelect">Choose a package</label>
+              <select id="pkgSelect">
+                <option value="Option A">Option A — Lean Launch Storefront (₦85,000 Founding Pilot)</option>
+                <option value="Option B" selected>Option B — Full Payment Storefront (₦145,000 Founding Pilot)</option>
+                <option value="Custom">Custom Web App / Intranet / MVP</option>
+                <option value="Unsure">Not sure yet — help me choose</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bizName">Your name / business name</label>
+              <input id="bizName" type="text" placeholder="e.g., Adewale Building Supplies" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="bizNote">Short note (optional)</label>
+              <textarea id="bizNote" rows="2" placeholder="e.g., Photos and prices ready; need customers ordering online."></textarea>
+            </div>
+          </div>
+
+          <div class="preview-panel">
+            <span class="preview-label mono">Message Preview</span>
+            <p class="preview-text" id="waPreview"></p>
+            <a class="btn btn-primary btn-full" id="waSendBtn" target="_blank" rel="noopener noreferrer" href="https://wa.me/2348160200665">
+              Send on WhatsApp →
+            </a>
+            <p style="margin:0.75rem 0 0;font-size:0.78rem;color:var(--muted);text-align:center;">
+              Prefer email? <a href="mailto:hayatullahabdulwahab06@gmail.com" style="color:var(--mint);text-decoration:underline;">hayatullahabdulwahab06@gmail.com</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker mono">Questions</span>
+          <h2>Straight answers before you start.</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>What is an installable Web App (PWA) vs. a Play Store app?</summary>
+            <p>A PWA opens instantly in any phone or laptop browser like a website, and customers can install it straight onto their Android or iPhone home screen like an app—without Play Store or App Store fees and long approval delays. Native store packaging can always be added as Phase 2 once orders scale.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Who owns the domain name, hosting, and Paystack account?</summary>
+            <p>You do. Domains and hosting are registered and paid directly in your (or your business’s) name, and live Paystack checkout connects strictly to your verified KYC account. After final payment clears, full rights to your site content and configured store data transfer to you.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do payments and delivery timelines work?</summary>
+            <p>50% non-refundable deposit kicks off the project; the final 50% is due right before live domain deployment after you approve the working build on a private staging link. Timelines (10–14 days for Option A; 2–3 weeks for Option B) begin once both deposit and your content/photos arrive.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What does the optional ₦10,000/month care retainer include?</summary>
+            <p>Up to 2 small content or price update batches per month, periodic backups, uptime checks, and minor fixes—so you don’t have to touch code. Third-party domain/hosting renewals remain billed directly by the provider.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can you handle custom portals, school tools, or diaspora/international builds?</summary>
+            <p>Yes. Beyond local storefronts, we build custom web apps, business intranets, dashboards, and MVP sprints for Nigerian SMEs and international/diaspora founders (scoped and billed cleanly in NGN or USD).</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section style="padding-top:1.5rem;">
+      <div class="container">
+        <div class="cta-band">
+          <h2>Ready to turn inquiries into <span class="gradient-text">clean orders?</span></h2>
+          <p>Message us on WhatsApp with what your business sells—we’ll tell you honestly whether Option A, Option B, or a custom build makes the most sense.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" target="_blank" rel="noopener noreferrer"
+               href="https://wa.me/2348160200665?text=Hi%20Miraj%20Hytech%20Concepts%2C%20I%27d%20like%20to%20lock%20a%20build%20slot.">
+              Message +234 816 020 0665
+            </a>
+            <a class="btn btn-outline" href="mailto:hayatullahabdulwahab06@gmail.com">
+              Email Us
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div class="brand" style="margin-bottom:0.65rem;">
+          <div class="brand-icon" style="width:32px;height:32px;">
+            <img src="./miraj-logo.png" alt="Miraj Hytech Concepts" />
+          </div>
+          <div class="brand-text">
+            <span class="brand-name" style="font-size:0.9rem;">MIRAJ</span>
+            <span class="brand-sub gradient-text" style="font-size:0.58rem;">Hytech Concepts</span>
+          </div>
+        </div>
+        <div class="mono" style="font-size:0.77rem;">CAC Business Name Reg. No. 8745221</div>
+        <div>Magboro, Ogun State, Nigeria · Serving clients remotely &amp; globally</div>
+        <div style="margin-top:0.35rem;">© <span id="year">2027</span> Miraj Hytech Concepts. All rights reserved.</div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#packages">Packages</a>
+        <a href="#work">Work</a>
+        <a href="#process">Process</a>
+        <a href="https://wa.me/2348160200665" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="mailto:hayatullahabdulwahab06@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // === ONE-LINE STUDIO SWITCH ===
+    // Update foundingSlotsLeft (3 -> 2 -> 1 -> 0) as deposits clear.
+    // Once Slot #3 is paid (or set showFoundingPricing: false), pricing automatically shifts to Standard.
+    const STUDIO_CONFIG = {
+      whatsappNumber: "2348160200665",
+      foundingSlotsLeft: 3,
+      showFoundingPricing: true
+    };
+
+    const isPilotActive = STUDIO_CONFIG.showFoundingPricing && STUDIO_CONFIG.foundingSlotsLeft > 0;
+
+    // Mobile menu
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileNav = document.getElementById("mobileNav");
+    menuBtn.addEventListener("click", () => {
+      const open = mobileNav.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.textContent = open ? "✕" : "☰";
+    });
+    mobileNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileNav.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰";
+      });
+    });
+
+    // Dynamic Founding Slot -> Standard switch
+    const eyebrowText = document.getElementById("eyebrowText");
+    const pkgSelect = document.getElementById("pkgSelect");
+
+    if (isPilotActive) {
+      const word = STUDIO_CONFIG.foundingSlotsLeft === 1 ? "Slot" : "Slots";
+      eyebrowText.textContent = `CAC BN 8745221 · ${STUDIO_CONFIG.foundingSlotsLeft} Founding Client ${word} Open`;
+    } else {
+      eyebrowText.textContent = "CAC BN 8745221 · Booking New Web & App Sprints";
+      document.getElementById("priceA").textContent = "₦100,000+";
+      document.getElementById("anchorA").textContent = "Fixed quote confirmed after scoping";
+      document.getElementById("badgeA").textContent = "Option A";
+      document.getElementById("badgeA").className = "badge badge-neutral";
+
+      document.getElementById("priceB").textContent = "₦180,000+";
+      document.getElementById("anchorB").textContent = "Fixed quote confirmed after scoping";
+      document.getElementById("badgeB").textContent = "Most Popular · Option B";
+      document.getElementById("badgeB").className = "badge badge-neutral";
+
+      const pilotNote = document.getElementById("pilotNote");
+      if (pilotNote) pilotNote.style.display = "none";
+
+      pkgSelect.options[0].textContent = "Option A — Lean Launch Storefront (from ₦100,000+)";
+      pkgSelect.options[1].textContent = "Option B — Full Payment Storefront (from ₦180,000+)";
+    }
+
+    // Direct package button WhatsApp prefill
+    const pkgLabels = {
+      "Option A": isPilotActive ? "Option A — Lean Launch Storefront (₦85,000 Founding Pilot)" : "Option A — Lean Launch Storefront (₦100,000+)",
+      "Option B": isPilotActive ? "Option B — Full Payment Storefront (₦145,000 Founding Pilot)" : "Option B — Full Payment Storefront (₦180,000+)",
+      "Custom": "Custom Web App / Intranet / MVP",
+      "Unsure": "choosing the right website/app package"
+    };
+
+    document.querySelectorAll(".pkg-btn").forEach((btn) => {
+      const key = btn.dataset.pkg;
+      const msg = `Hi Miraj Hytech Concepts, I'd like to inquire about ${pkgLabels[key]}.`;
+      btn.href = `https://wa.me/${STUDIO_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+    });
+
+    // Interactive Brief Preview
+    const bizName = document.getElementById("bizName");
+    const bizNote = document.getElementById("bizNote");
+    const waPreview = document.getElementById("waPreview");
+    const waSendBtn = document.getElementById("waSendBtn");
+
+    function updatePreview() {
+      const selected = pkgLabels[pkgSelect.value] || "a build slot";
+      const nameVal = bizName.value.trim();
+      const noteVal = bizNote.value.trim();
+      let text = `Hi Miraj Hytech Concepts,\n\nI'm interested in: ${selected}.`;
+      if (nameVal) text += `\nBusiness / Name: ${nameVal}`;
+      if (noteVal) text += `\nDetails: ${noteVal}`;
+      text += `\n\nLet me know the next steps and available timeline.`;
+
+      waPreview.textContent = text;
+      waSendBtn.href = `https://wa.me/${STUDIO_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+    }
+
+    pkgSelect.addEventListener("change", updatePreview);
+    bizName.addEventListener("input", updatePreview);
+    bizNote.addEventListener("input", updatePreview);
+    updatePreview();
+
+    document.getElementById("year").textContent = new Date().getFullYear() < 2027 ? "2027" : String(new Date().getFullYear());
+  </script>
+</body>
+</html>
